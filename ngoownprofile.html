@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NGO Profile — Owner View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7E3F98;
+    --purple-light:#9D5EB8;
+    --blue:#1254A2;
+    --blue-light:#3B7AC4;
+    --bg:#F4F2EE;
+    --card:#FFFFFF;
+    --ink:#1C1A22;
+    --ink-soft:#6B6675;
+    --border:#E6E2DC;
+    --green:#2E9E5B;
+    --green-bg:#E7F6ED;
+    --amber:#C7821B;
+    --amber-bg:#FBF1DF;
+    --radius:16px;
+    --grad: linear-gradient(120deg, var(--purple) 0%, var(--blue) 100%);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Syne', sans-serif; font-weight:700; letter-spacing:-0.01em;}
+  .wrap{max-width:1180px; margin:0 auto; padding:28px 24px 80px;}
+
+  /* ---------- Owner mode banner ---------- */
+  .owner-strip{
+    background:#22202A;
+    color:#fff;
+    border-radius:12px;
+    padding:11px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-size:13px;
+  }
+  .owner-strip .tag{
+    display:inline-flex; align-items:center; gap:7px;
+    font-weight:600; font-family:'Syne', sans-serif; letter-spacing:.02em;
+  }
+  .owner-strip .dot{width:7px; height:7px; border-radius:50%; background:#7CD9A0; box-shadow:0 0 0 3px rgba(124,217,160,.25);}
+  .preview-btn{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    padding:7px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+    transition:.15s;
+  }
+  .preview-btn:hover{background:rgba(255,255,255,.2);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--card);
+    border:1px solid var(--border);
+  }
+  .cover{
+    height:190px;
+    background:var(--grad);
+    position:relative;
+  }
+  .cover-edit{
+    position:absolute; top:16px; right:16px;
+    background:rgba(255,255,255,.92);
+    border:none;
+    border-radius:8px;
+    padding:8px 14px;
+    font-family:'Poppins',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink);
+    cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    transition:.15s;
+  }
+  .cover-edit:hover{background:#fff; transform:translateY(-1px);}
+  .hero-body{
+    padding:0 32px 26px;
+    display:flex;
+    align-items:flex-end;
+    gap:22px;
+    margin-top:-46px;
+  }
+  .logo-wrap{position:relative; flex-shrink:0;}
+  .logo{
+    width:108px; height:108px;
+    border-radius:18px;
+    background:#fff;
+    border:4px solid #fff;
+    box-shadow:0 4px 16px rgba(0,0,0,.1);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:800; font-size:34px;
+    color:var(--purple);
+  }
+  .logo-edit{
+    position:absolute; bottom:-2px; right:-2px;
+    width:30px; height:30px;
+    border-radius:50%;
+    background:var(--ink);
+    border:3px solid #fff;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .logo-edit:hover{background:var(--purple);}
+  .logo-edit svg{width:13px; height:13px;}
+  .verified-badge{
+    position:absolute; bottom:8px; right:8px;
+    width:22px; height:22px;
+    background:var(--green);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid #fff;
+  }
+  .id-block{flex:1; padding-top:10px;}
+  .name-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .org-name{font-size:25px; color:var(--ink);}
+  .status-pill{
+    background:var(--green-bg); color:var(--green);
+    font-size:11.5px; font-weight:600; font-family:'Poppins',sans-serif;
+    padding:4px 10px; border-radius:20px;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .status-pill .dot{width:6px; height:6px; border-radius:50%; background:var(--green);}
+  .tagline{color:var(--ink-soft); font-size:14px; margin-top:4px;}
+  .org-type{
+    display:inline-block; margin-top:9px;
+    background:var(--bg); border:1px solid var(--border);
+    font-size:12px; font-weight:500; color:var(--ink-soft);
+    padding:5px 11px; border-radius:8px;
+  }
+  .hero-actions{display:flex; gap:10px; padding-top:10px; flex-shrink:0;}
+  .btn{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px;
+    border-radius:10px; padding:11px 20px; cursor:pointer; border:none;
+    display:flex; align-items:center; gap:7px; transition:.15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--grad); color:#fff;}
+  .btn-primary:hover{filter:brightness(1.06); transform:translateY(-1px);}
+  .btn-ghost{background:var(--card); color:var(--ink); border:1.5px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--purple); color:var(--purple);}
+
+  /* ---------- Stats bar ---------- */
+  .stats-bar{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    border-top:1px solid var(--border);
+    background:#FBFAF8;
+  }
+  .stat{
+    padding:16px 10px;
+    text-align:center;
+    border-right:1px solid var(--border);
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{font-family:'Syne',sans-serif; font-weight:700; font-size:19px; color:var(--ink);}
+  .stat-label{font-size:11px; color:var(--ink-soft); margin-top:2px;}
+
+  /* ---------- Tabs ---------- */
+  .tabs{
+    display:flex; gap:6px;
+    margin:22px 0 18px;
+    border-bottom:1px solid var(--border);
+  }
+  .tab{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:14px;
+    padding:12px 18px; cursor:pointer; color:var(--ink-soft);
+    border-bottom:2.5px solid transparent;
+    transition:.15s;
+  }
+  .tab.active{color:var(--purple); border-bottom-color:var(--purple);}
+  .tab:hover:not(.active){color:var(--ink);}
+
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block; animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- Reviews tab ---------- */
+  .rating-summary{display:flex; gap:28px; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:20px;}
+  .rating-big{text-align:center; flex-shrink:0;}
+  .rating-num{font-family:'Syne',sans-serif; font-weight:800; font-size:40px; color:var(--ink); line-height:1;}
+  .rating-stars{color:#E8A23D; font-size:14px; margin-top:6px; letter-spacing:2px;}
+  .rating-count{font-size:11.5px; color:var(--ink-soft); margin-top:4px;}
+  .rating-bars{flex:1; display:flex; flex-direction:column; gap:6px;}
+  .rbar-row{display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--ink-soft);}
+  .rbar-row .rlabel{width:38px; flex-shrink:0;}
+  .rbar-track{flex:1; height:6px; background:var(--bg); border-radius:4px; overflow:hidden;}
+  .rbar-fill{height:100%; background:#E8A23D; border-radius:4px;}
+  .rbar-row .rcount{width:28px; text-align:right; flex-shrink:0;}
+
+  .review-card{border-bottom:1px solid var(--border); padding:18px 0;}
+  .review-card:last-child{border-bottom:none; padding-bottom:0;}
+  .review-top{display:flex; gap:12px; align-items:flex-start;}
+  .review-meta{flex:1;}
+  .review-name{font-size:13.5px; font-weight:600;}
+  .review-role{font-size:11.5px; color:var(--ink-soft); margin-top:1px;}
+  .review-stars{color:#E8A23D; font-size:12px; margin-top:5px; letter-spacing:1px;}
+  .review-date{font-size:11px; color:var(--ink-soft); flex-shrink:0; white-space:nowrap;}
+  .review-text{font-size:13.5px; line-height:1.65; color:#3A3742; margin:10px 0 0 58px;}
+  .review-reply-link{
+    margin-left:58px; margin-top:10px;
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:600; color:var(--blue);
+    background:none; border:none; cursor:pointer; font-family:'Poppins',sans-serif;
+    padding:5px 0;
+  }
+  .owner-reply{
+    margin-left:58px; margin-top:10px;
+    background:var(--bg); border-left:3px solid var(--purple);
+    border-radius:8px; padding:10px 14px;
+  }
+  .owner-reply-label{font-size:11px; font-weight:700; color:var(--purple); margin-bottom:3px;}
+  .owner-reply-text{font-size:12.5px; line-height:1.6; color:#3A3742;}
+  .reply-box{
+    margin-left:58px; margin-top:10px; display:flex; gap:8px;
+  }
+  .reply-box input{
+    flex:1; border:1.5px solid var(--border); border-radius:9px;
+    padding:9px 13px; font-family:'Poppins',sans-serif; font-size:12.5px;
+    outline:none; background:var(--card);
+  }
+  .reply-box input:focus{border-color:var(--purple);}
+  .reply-send{
+    background:var(--grad); color:#fff; border:none; border-radius:9px;
+    padding:9px 16px; font-size:12.5px; font-weight:600; cursor:pointer;
+    font-family:'Poppins',sans-serif; white-space:nowrap;
+  }
+
+  /* ---------- Layout grid ---------- */
+  .grid{display:grid; grid-template-columns:1fr 320px; gap:22px; align-items:start;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .card + .card{margin-top:18px;}
+  .card-head{
+    display:flex; align-items:center; justify-content:between;
+    justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .card-title{font-size:16px;}
+  .edit-link{
+    display:flex; align-items:center; gap:5px;
+    font-size:12.5px; font-weight:600; color:var(--purple);
+    cursor:pointer; background:none; border:none; font-family:'Poppins',sans-serif;
+    padding:5px 9px; border-radius:7px; transition:.15s;
+  }
+  .edit-link:hover{background:#F3ECF7;}
+  .add-link{
+    display:flex; align-items:center; gap:5px;
+    font-size:12.5px; font-weight:600; color:var(--blue);
+    cursor:pointer; background:#EEF4FB; border:none; font-family:'Poppins',sans-serif;
+    padding:6px 12px; border-radius:8px; transition:.15s;
+  }
+  .add-link:hover{background:#E1ECF8;}
+  svg.icon{width:13px; height:13px;}
+
+  .mission-text{font-size:14px; line-height:1.7; color:#3A3742;}
+  .mission-text + .mission-text{margin-top:10px;}
+  .placeholder-note{
+    font-size:12px; color:var(--ink-soft); font-style:italic; margin-top:8px;
+  }
+
+  .detail-grid{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:14px; margin-top:18px;
+  }
+  .detail-item{
+    background:var(--bg); border-radius:10px; padding:12px 14px;
+  }
+  .detail-label{font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  .detail-value{font-size:13.5px; font-weight:600; margin-top:3px;}
+
+  .chip-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;}
+  .chip{
+    background:#F3ECF7; color:var(--purple);
+    font-size:12px; font-weight:600;
+    padding:6px 13px; border-radius:20px;
+  }
+  .chip.removable{display:flex; align-items:center; gap:6px; padding-right:8px;}
+  .chip.removable span.x{cursor:pointer; opacity:.55; font-weight:700;}
+  .chip.removable span.x:hover{opacity:1;}
+  .chip.add-chip{
+    background:transparent; border:1.5px dashed var(--border); color:var(--ink-soft);
+    cursor:pointer; display:flex; align-items:center; gap:5px;
+  }
+  .chip.add-chip:hover{border-color:var(--purple); color:var(--purple);}
+
+  /* Team / volunteer cards */
+  .people-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
+  .person-card{
+    position:relative;
+    background:var(--bg); border:1px solid var(--border);
+    border-radius:12px; padding:16px;
+    display:flex; gap:12px;
+  }
+  .avatar{
+    width:46px; height:46px; border-radius:50%;
+    background:var(--grad); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:700; font-size:16px;
+    flex-shrink:0;
+  }
+  .person-name{font-size:13.5px; font-weight:600;}
+  .person-role{font-size:11.5px; color:var(--purple); font-weight:600; margin-top:1px;}
+  .person-skills{font-size:11px; color:var(--ink-soft); margin-top:5px; line-height:1.5;}
+  .person-menu{
+    position:absolute; top:10px; right:10px;
+    width:26px; height:26px; border-radius:7px;
+    background:transparent; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft); transition:.15s;
+  }
+  .person-menu:hover{background:#fff; color:var(--ink);}
+  .add-person-card{
+    border:1.5px dashed var(--border); border-radius:12px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:16px; cursor:pointer; color:var(--ink-soft);
+    font-size:13px; font-weight:600; transition:.15s;
+    background:transparent;
+  }
+  .add-person-card:hover{border-color:var(--purple); color:var(--purple); background:#FBF9FD;}
+
+  /* Sidebar */
+  .side-card-title{font-size:13.5px; font-weight:700; font-family:'Syne',sans-serif; margin-bottom:14px;}
+  .review-banner{
+    background:var(--amber-bg); border:1px solid #F0DDB3;
+    border-radius:12px; padding:14px; font-size:12.5px; color:#8A5E0F;
+    line-height:1.6; margin-bottom:18px;
+    display:flex; gap:10px;
+  }
+  .review-banner svg{flex-shrink:0; margin-top:1px;}
+  .contact-row{display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); font-size:13px;}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-label{color:var(--ink-soft); font-size:11.5px;}
+  .contact-val{font-weight:600;}
+  .inline-edit{
+    background:none; border:none; cursor:pointer; color:var(--ink-soft);
+    display:flex; align-items:center; padding:4px; border-radius:6px; transition:.15s;
+  }
+  .inline-edit:hover{background:var(--bg); color:var(--purple);}
+
+  .completeness{margin-bottom:8px;}
+  .bar-track{height:8px; background:var(--bg); border-radius:5px; overflow:hidden; margin-top:8px;}
+  .bar-fill{height:100%; background:var(--grad); border-radius:5px;}
+  .completeness-pct{font-family:'Syne',sans-serif; font-weight:700; font-size:22px; color:var(--purple);}
+  .completeness-list{margin-top:14px; display:flex; flex-direction:column; gap:9px;}
+  .cl-item{display:flex; align-items:center; gap:8px; font-size:12px;}
+  .cl-item.done{color:var(--ink-soft);}
+  .cl-item.todo{color:var(--ink); font-weight:600;}
+  .cl-check{width:16px; height:16px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;}
+  .cl-check.done{background:var(--green-bg); color:var(--green);}
+  .cl-check.todo{border:1.5px solid var(--border);}
+
+  @media (max-width: 880px){
+    .grid{grid-template-columns:1fr;}
+    .stats-bar{grid-template-columns:repeat(3,1fr);}
+    .stat:nth-child(3){border-right:none;}
+    .hero-body{flex-wrap:wrap;}
+    .detail-grid, .people-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Owner mode banner -->
+  <div class="owner-strip">
+    <span class="tag"><span class="dot"></span> Owner view — only you see edit controls</span>
+    <button class="preview-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      Preview public profile
+    </button>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="cover">
+      <button class="cover-edit">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        Change cover
+      </button>
+    </div>
+    <div class="hero-body">
+      <div class="logo-wrap">
+        <div class="logo">TR</div>
+        <div class="verified-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="logo-edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+      </div>
+      <div class="id-block">
+        <div class="name-row">
+          <h1 class="org-name">Tootle Raising</h1>
+          <span class="status-pill"><span class="dot"></span>Verified Organization</span>
+        </div>
+        <div class="tagline">Supporting underserved communities through food, education &amp; medical relief</div>
+        <span class="org-type">Community Support Organization · Islamabad, Pakistan</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Edit profile
+        </button>
+        <button class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+          View as member
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-num">2,480</div><div class="stat-label">Followers</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Active Campaigns</div></div>
+      <div class="stat"><div class="stat-num">Rs. 1.2M</div><div class="stat-label">Total Raised</div></div>
+      <div class="stat"><div class="stat-num">1,840</div><div class="stat-label">Donors</div></div>
+      <div class="stat"><div class="stat-num">36</div><div class="stat-label">Volunteers</div></div>
+      <div class="stat"><div class="stat-num">2019</div><div class="stat-label">Founded</div></div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('about')">About</div>
+    <div class="tab" onclick="switchTab('reviews')">Reviews</div>
+    <div class="tab" onclick="switchTab('team')">Volunteers &amp; Team</div>
+  </div>
+
+  <!-- ===================== ABOUT PANEL ===================== -->
+  <div class="tab-panel active" id="panel-about">
+  <div class="grid">
+    <!-- LEFT -->
+    <div>
+      <!-- Mission -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Mission &amp; Vision</div>
+          <button class="edit-link">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Edit
+          </button>
+        </div>
+        <p class="mission-text">Tootle Raising exists to close the gap between communities in need and the resources that can reach them. We run food relief, medical aid, and education-access programs across underserved neighborhoods in Islamabad and Rawalpindi.</p>
+        <p class="mission-text">Our vision is a community where no one's access to food, healthcare, or schooling depends on circumstance — where every campaign we run builds toward something a neighborhood can stand on long after the funding ends.</p>
+
+        <div class="chip-row">
+          <div class="chip removable">Food Relief <span class="x">×</span></div>
+          <div class="chip removable">Education <span class="x">×</span></div>
+          <div class="chip removable">Medical Aid <span class="x">×</span></div>
+          <div class="chip removable">Shelter <span class="x">×</span></div>
+          <div class="chip add-chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            Add focus area
+          </div>
+        </div>
+      </div>
+
+      <!-- Org details -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Organization Details</div>
+          <button class="edit-link">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Edit
+          </button>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">Location</div>
+            <div class="detail-value">Islamabad, Pakistan</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Founded</div>
+            <div class="detail-value">2019</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Team size</div>
+            <div class="detail-value">36 people</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Registration No.</div>
+            <div class="detail-value">NGO-IB-4471</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Website</div>
+            <div class="detail-value">tootleraising.org</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Contact email</div>
+            <div class="detail-value">hello@tootleraising.org</div>
+          </div>
+        </div>
+        <div class="placeholder-note">Registration number is verified by admin and can't be edited here. Contact support to update it.</div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="card">
+        <div class="completeness">
+          <div class="side-card-title" style="margin-bottom:2px;">Profile completeness</div>
+          <span class="completeness-pct">82%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:82%;"></div></div>
+        <div class="completeness-list">
+          <div class="cl-item done"><div class="cl-check done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Mission &amp; focus areas added</div>
+          <div class="cl-item done"><div class="cl-check done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Logo &amp; cover uploaded</div>
+          <div class="cl-item todo"><div class="cl-check todo"></div> Add 2 more team members</div>
+          <div class="cl-item todo"><div class="cl-check todo"></div> Add website verification</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="side-card-title">Contact info</div>
+        <div class="contact-row">
+          <div><div class="contact-label">EMAIL</div><div class="contact-val">hello@tootleraising.org</div></div>
+          <button class="inline-edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        </div>
+        <div class="contact-row">
+          <div><div class="contact-label">PHONE</div><div class="contact-val">+92 51 234 5678</div></div>
+          <button class="inline-edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        </div>
+        <div class="contact-row">
+          <div><div class="contact-label">SOCIAL LINKS</div><div class="contact-val">3 linked</div></div>
+          <button class="inline-edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="review-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>Edits to <strong>mission text</strong> and <strong>registration details</strong> are reviewed by admin before going live on your public profile. Logo, team, and volunteer changes appear instantly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div> <!-- /panel-about -->
+
+  <!-- ===================== REVIEWS PANEL ===================== -->
+  <div class="tab-panel" id="panel-reviews">
+    <div class="grid">
+      <!-- LEFT: review list -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Donor &amp; Volunteer Reviews</div>
+        </div>
+
+        <div class="rating-summary">
+          <div class="rating-big">
+            <div class="rating-num">4.9</div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-count">186 reviews</div>
+          </div>
+          <div class="rating-bars">
+            <div class="rbar-row"><span class="rlabel">5 stars</span><div class="rbar-track"><div class="rbar-fill" style="width:88%;"></div></div><span class="rcount">164</span></div>
+            <div class="rbar-row"><span class="rlabel">4 stars</span><div class="rbar-track"><div class="rbar-fill" style="width:9%;"></div></div><span class="rcount">17</span></div>
+            <div class="rbar-row"><span class="rlabel">3 stars</span><div class="rbar-track"><div class="rbar-fill" style="width:2%;"></div></div><span class="rcount">3</span></div>
+            <div class="rbar-row"><span class="rlabel">2 stars</span><div class="rbar-track"><div class="rbar-fill" style="width:1%;"></div></div><span class="rcount">1</span></div>
+            <div class="rbar-row"><span class="rlabel">1 star</span><div class="rbar-track"><div class="rbar-fill" style="width:1%;"></div></div><span class="rcount">1</span></div>
+          </div>
+        </div>
+
+        <!-- Review 1 — already replied -->
+        <div class="review-card">
+          <div class="review-top">
+            <div class="avatar">AK</div>
+            <div class="review-meta">
+              <div class="review-name">Ahmad K.</div>
+              <div class="review-role">Donor · Share Funds campaign</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <div class="review-date">2 days ago</div>
+          </div>
+          <p class="review-text">Donated to two campaigns now and both times the updates were clear — I could actually see where the money went. That's rare.</p>
+          <div class="owner-reply">
+            <div class="owner-reply-label">Tootle Raising replied</div>
+            <div class="owner-reply-text">Thank you, Ahmad — transparency is the whole point. Glad it came through.</div>
+          </div>
+        </div>
+
+        <!-- Review 2 — needs reply -->
+        <div class="review-card">
+          <div class="review-top">
+            <div class="avatar">SM</div>
+            <div class="review-meta">
+              <div class="review-name">Sara M.</div>
+              <div class="review-role">Volunteer · Education program</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <div class="review-date">1 week ago</div>
+          </div>
+          <p class="review-text">Volunteered for three months teaching at the centre. Well-organized team, and they actually listen to feedback from volunteers on the ground.</p>
+          <button class="review-reply-link" onclick="this.nextElementSibling.style.display='flex'; this.style.display='none';">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H4v-5"/><path d="M4 12a9 9 0 0 1 15-6.7L20 8"/></svg>
+            Reply as Tootle Raising
+          </button>
+          <div class="reply-box" style="display:none;">
+            <input type="text" placeholder="Write a reply...">
+            <button class="reply-send">Post</button>
+          </div>
+        </div>
+
+        <!-- Review 3 — needs reply -->
+        <div class="review-card">
+          <div class="review-top">
+            <div class="avatar">BH</div>
+            <div class="review-meta">
+              <div class="review-name">Bilal H.</div>
+              <div class="review-role">Donor · Medical Aid campaign</div>
+              <div class="review-stars">★★★★☆</div>
+            </div>
+            <div class="review-date">2 weeks ago</div>
+          </div>
+          <p class="review-text">Good cause and quick updates. Wish the campaign page showed a breakdown of exactly how funds were split across cases.</p>
+          <button class="review-reply-link" onclick="this.nextElementSibling.style.display='flex'; this.style.display='none';">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H4v-5"/><path d="M4 12a9 9 0 0 1 15-6.7L20 8"/></svg>
+            Reply as Tootle Raising
+          </button>
+          <div class="reply-box" style="display:none;">
+            <input type="text" placeholder="Write a reply...">
+            <button class="reply-send">Post</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT sidebar -->
+      <div>
+        <div class="card">
+          <div class="side-card-title">Trust highlights</div>
+          <div class="completeness-list">
+            <div class="cl-item done"><div class="cl-check done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> 92% of reviewers would donate again</div>
+            <div class="cl-item done"><div class="cl-check done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Average reply time: 1.2 days</div>
+            <div class="cl-item done"><div class="cl-check done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> 184 of 186 reviews replied to</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="review-banner" style="background:var(--green-bg); border-color:#BCE3CC; color:#1F6E40;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>Replying to reviews is visible to everyone. Reviews themselves can't be edited or removed — only flagged to admin if they break community guidelines.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> <!-- /panel-reviews -->
+
+  <!-- ===================== VOLUNTEERS & TEAM PANEL ===================== -->
+  <div class="tab-panel" id="panel-team">
+  <div class="card" style="margin-top:0;">
+    <div class="card-head">
+      <div class="card-title">Core Team</div>
+      <button class="add-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Add team member
+      </button>
+    </div>
+    <div class="people-grid">
+      <div class="person-card">
+        <div class="avatar">AK</div>
+        <div>
+          <div class="person-name">Ahmad Khan</div>
+          <div class="person-role">Executive Director</div>
+          <div class="person-skills">Program strategy · Partnerships</div>
+        </div>
+        <button class="person-menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+        </button>
+      </div>
+      <div class="person-card">
+        <div class="avatar">SF</div>
+        <div>
+          <div class="person-name">Sana Farooq</div>
+          <div class="person-role">Operations Lead</div>
+          <div class="person-skills">Logistics · Field coordination</div>
+        </div>
+        <button class="person-menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+        </button>
+      </div>
+      <div class="person-card">
+        <div class="avatar">UH</div>
+        <div>
+          <div class="person-name">Usman Haider</div>
+          <div class="person-role">Finance &amp; Reporting</div>
+          <div class="person-skills">Fund tracking · Compliance</div>
+        </div>
+        <button class="person-menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+        </button>
+      </div>
+      <button class="add-person-card">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Add team member
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Active Volunteers</div>
+      <button class="add-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Invite volunteer
+      </button>
+    </div>
+    <div class="people-grid">
+      <div class="person-card">
+        <div class="avatar">MR</div>
+        <div>
+          <div class="person-name">Maria Rasheed</div>
+          <div class="person-role">Volunteer · Education</div>
+          <div class="person-skills">Joined Feb 2025</div>
+        </div>
+        <button class="person-menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+        </button>
+      </div>
+      <div class="person-card">
+        <div class="avatar">BA</div>
+        <div>
+          <div class="person-name">Bilal Ahmed</div>
+          <div class="person-role">Volunteer · Logistics</div>
+          <div class="person-skills">Joined Nov 2024</div>
+        </div>
+        <button class="person-menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+        </button>
+      </div>
+      <button class="add-person-card">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Invite volunteer
+      </button>
+    </div>
+  </div>
+  </div> <!-- /panel-team -->
+
+</div>
+<script>
+  function switchTab(name){
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    const idx = {about:0, reviews:1, team:2}[name];
+    document.querySelectorAll('.tab')[idx].classList.add('active');
+  }
+</script>
+</body>
+</html>
